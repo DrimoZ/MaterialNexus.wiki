@@ -94,6 +94,17 @@ recipe whose result changes, the replaced item is struck through next to the kep
 JEI / EMI** shows the item's recipes in the viewer. Without a viewer the list stays, without the
 drawing. A disabled recipe is no longer loaded by the game: this list is the only place it appears.
 
+The bin at the end of a row, or **Remove this recipe** at the bottom right of the inspector, switches a recipe off.
+Like every choice it waits for **Review and apply**; the row wears the blue ring until then, and the red bin (or
+**Put this recipe back**) undoes it, before or after applying. A removed recipe stays in the list under **Removed by you**. A recipe a script
+makes in memory, or one Material Nexus makes from your rules, cannot be removed here: the inspector says why. When a
+KubeJS script also changes the recipe, the inspector says so.
+
+Your own datapacks are read too, never changed: a recipe one of them replaces says which datapack does, and one a
+datapack switches off is listed under **Switched off by a datapack**. In the **Forms** tab, the inspector of a form
+says what your datapacks put in or take out of its tag, and **Review and apply** lists under **Against your
+datapacks** any change that undoes one of theirs.
+
 ### Missing
 
 Standard conversions between this material's forms that no recipe provides (nugget to ingot, ingot
@@ -191,7 +202,7 @@ preset** only fills changes to review. See [Choosing Items](Choosing-Items#prese
 
 At the foot of the rail. **Settings** are yours only, on this computer, and change nothing in the
 pack: theme (Graphite, Workshop, Paper, Midnight), font (the game's or a smooth one), density of
-the lists, the technical id under item names, the folded groups open by default, reopening the
+the lists, how created items are drawn (contrasted or soft), the technical id under item names, the folded groups open by default, reopening the
 screen where you left it. **Shortcuts** lists every mouse and key shortcut; each also has a
 button. **Help** opens this wiki.
 
