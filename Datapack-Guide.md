@@ -36,6 +36,8 @@ Your edits are decoded before being written, and the history keeps them.
 - `folders`: a convention tag folder and the form it holds (`c:ore_chunks/<material>`). Adds to the
   built-in ones or remaps one.
 - `remove_folders`: folders no longer read, built-in ones included; that form disappears from the pack view.
+  Several folders may hold one form: Material Nexus ships `grits` as dusts in `common_tags.json` (a datapack file at the
+  same path replaces it), and the tag it writes or proposes is the first such folder by name (`dusts`).
 - `patterns`: item ids of a form mods leave untagged; `{material}` stands for a material some tag
   already knows. A match counts as evidence for that form; nothing is added to the game's tags.
 - `relations` / `remove_relations`: conversions checked by the Missing tab and the report.
@@ -56,7 +58,20 @@ The **Untagged forms** tab of Rule files and the end of the report list name sha
 
 `types`: the recipe types this format describes. `outputs`: the top-level keys holding the items a
 recipe produces. With a format, Material Nexus rewrites those recipes (outputs and inputs) when they
-involve an alternative; without one, they are listed as "not handled yet" and left untouched.
+involve an alternative. Without one, it reads the usual keys: `input`, `inputs`, `ingredient`,
+`ingredients`, `inputItems` are inputs, `output`, `outputs`, `result`, `results`, `outputItems` are
+outputs, as long as the game does not read the recipe otherwise; an alternative under any other key is
+left untouched and listed as "not handled yet". A format is still the way to cover a type whose
+outputs sit under another key, or hold an item as a bare string.
+
+Formats are keyed by recipe type, so one for a mod that is not installed does nothing and costs nothing: no mod class is loaded. Shipped for: aether, ars_nouveau, ceramics, clayworks, create, createaddition, createmetallurgy, create_new_age, electrodynamics, energizedpower, exdeorum, extendedae, extreme_reactors, goety, immersiveengineering, immersivepetroleum, industrial_core, meadow, mekanism, modern_industrialization, occultism, oritech, productivemetalworks, silentgear, tacz, tconstruct, tensura, vanilla, witherstormmod, woodworks.
+
+Without a format the inputs are the keys `input`, `inputs`, `ingredient`, `ingredients`, `inputItems`, `itemInput`, `key` (the grid of a shaped recipe), `template`, `base` and `addition` (smithing). A recipe wrapped in `recipe` or `recipes[].recipe` (Forge conditional recipes) is read as the recipe it holds.
+
+To leave a recipe type alone whatever it holds, name it in `skip`: `{ "skip": ["othermod:grinder"] }`. A file may hold only `skip`; it wins over a format for the same type.
+
+An input becomes the form's tag (`c:plates/chromium`) when every item of that tag is the same
+material, the tag holds the kept item and the game accepts both items there; otherwise the kept item.
 
 ## Process templates
 
